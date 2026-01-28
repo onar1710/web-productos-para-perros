@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta | Productos Para Perros</title>
+    <meta name="description" content="Gestiona tu cuenta, pedidos y direcciones en Productos Para Perros">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .account-header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+        }
+        
+        .account-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        
+        .account-header .logo img {
+            height: 36px;
+            width: auto;
+        }
+        
+        .account-header-title {
+            flex: 1;
+        }
+        
+        .account-header-title h1 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .account-header-title p {
+            color: var(--gray-500);
+            margin: 0;
+            font-size: 0.8rem;
+        }
+        
+        .account-header .nav-actions {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .account-header .nav-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+        
+        .account-header .nav-action:hover {
+            color: var(--primary);
+        }
+        
+        .account-header .nav-action svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .account-page {
+            min-height: calc(100vh - 70px);
+            background: var(--gray-50);
+            padding-top: 0;
+        }
+        
+        .account-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        
+        /* Sidebar */
+        .account-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        
+        .account-user-info {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 16px;
+        }
+        
+        .account-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        
+        .account-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .account-user-info h2 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin: 0 0 4px 0;
+        }
+        
+        .account-user-info p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .account-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .account-nav li {
+            margin-bottom: 4px;
+        }
+        
+        .account-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .account-nav a:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+        
+        .account-nav a.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .account-nav a svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .account-nav .logout-link {
+            color: #E53E3E;
+            margin-top: 16px;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 16px;
+        }
+        
+        .account-nav .logout-link:hover {
+            background: #FED7D7;
+            color: #C53030;
+        }
+        
+        /* Main Content */
+        .account-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .account-section {
+            display: none;
+        }
+        
+        .account-section.active {
+            display: block;
+        }
+        
+        .account-section h1 {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            margin: 0 0 8px 0;
+        }
+        
+        .account-section .section-desc {
+            color: var(--gray-500);
+            margin: 0 0 32px 0;
+        }
+        
+        /* Profile Form */
+        .profile-form {
+            max-width: 500px;
+        }
+        
+        .form-row {
+            margin-bottom: 24px;
+        }
+        
+        .form-row label {
+            display: block;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+        
+        .form-row input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-row input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row input:disabled {
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+        
+        .btn-save {
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Orders */
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .order-card {
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .order-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .order-id {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .order-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .order-status.pending {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+        
+        .order-status.processing {
+            background: #DBEAFE;
+            color: #2563EB;
+        }
+        
+        .order-status.shipped {
+            background: #D1FAE5;
+            color: #059669;
+        }
+        
+        .order-status.delivered {
+            background: #D1FAE5;
+            color: #059669;
+        }
+        
+        .order-details {
+            display: flex;
+            gap: 24px;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-500);
+        }
+        
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            color: var(--gray-700);
+            margin: 0 0 8px 0;
+        }
+        
+        .empty-state p {
+            margin: 0 0 24px 0;
+        }
+        
+        .empty-state .btn-explore {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .categories-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .categories-links a {
+            display: inline-block;
+            padding: 8px 14px;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .categories-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Addresses */
+        .addresses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .address-card {
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .address-card.principal {
+            border-color: var(--primary);
+        }
+        
+        .address-card .badge-principal {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .address-card h4 {
+            margin: 0 0 12px 0;
+            color: var(--gray-900);
+        }
+        
+        .address-card p {
+            margin: 0 0 4px 0;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .address-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .address-actions button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-edit {
+            background: var(--gray-100);
+            border: none;
+            color: var(--gray-700);
+        }
+        
+        .btn-edit:hover {
+            background: var(--gray-200);
+        }
+        
+        .btn-delete {
+            background: transparent;
+            border: 1px solid #FC8181;
+            color: #E53E3E;
+        }
+        
+        .btn-delete:hover {
+            background: #FED7D7;
+        }
+        
+        .btn-add-address {
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            padding: 40px 20px;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--gray-500);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-add-address:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .btn-add-address svg {
+            width: 32px;
+            height: 32px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .account-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .account-sidebar {
+                position: sticky;
+                top: 80px;
+                z-index: 10;
+            }
+            
+            .account-nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 8px;
+                padding-bottom: 8px;
+            }
+            
+            .account-nav li {
+                margin: 0;
+            }
+            
+            .account-nav a {
+                white-space: nowrap;
+                padding: 10px 16px;
+            }
+            
+            .account-nav a span {
+                display: none;
+            }
+            
+            .account-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header simple para mi-cuenta -->
+    <header class="account-header">
+        <div class="account-header-inner">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.svg" alt="Productos Para Perros" height="40">
+            </a>
+            <div class="account-header-title">
+                <h1 id="page-title">Mi Perfil</h1>
+                <p id="page-subtitle">Actualiza tu información personal</p>
+            </div>
+            <nav class="nav-actions">
+                <a href="index.html" class="nav-action">
+                    <i data-lucide="home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" class="nav-action cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Carrito</span>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="account-page">
+        <div class="account-container">
+            <!-- Sidebar -->
+            <aside class="account-sidebar">
+                <div class="account-user-info">
+                    <div class="account-avatar" id="account-avatar">
+                        <!-- Se llena con JS -->
+                    </div>
+                    <h2 id="account-name">Usuario</h2>
+                    <p id="account-email">correo@ejemplo.com</p>
+                </div>
+                
+                <ul class="account-nav">
+                    <li>
+                        <a href="#perfil" class="active" data-section="perfil">
+                            <i data-lucide="user"></i>
+                            <span>Mi Perfil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#pedidos" data-section="pedidos">
+                            <i data-lucide="package"></i>
+                            <span>Mis Pedidos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#direcciones" data-section="direcciones">
+                            <i data-lucide="map-pin"></i>
+                            <span>Direcciones</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="logout-link" onclick="handleLogout()">
+                            <i data-lucide="log-out"></i>
+                            <span>Cerrar Sesión</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            
+            <!-- Content -->
+            <div class="account-content">
+                <!-- Perfil Section -->
+                <section id="section-perfil" class="account-section active">
+                    <h1>Mi Perfil</h1>
+                    <p class="section-desc">Actualiza tu información personal</p>
+                    
+                    <form class="profile-form" id="profile-form" onsubmit="saveProfile(event)">
+                        <div class="form-row">
+                            <label for="profile-nombre">Nombre completo</label>
+                            <input type="text" id="profile-nombre" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="profile-email">Correo electrónico</label>
+                            <input type="email" id="profile-email" disabled>
+                        </div>
+                        <div class="form-row">
+                            <label for="profile-telefono">Teléfono</label>
+                            <input type="tel" id="profile-telefono" placeholder="300 123 4567">
+                        </div>
+                        <button type="submit" class="btn-save">Guardar Cambios</button>
+                    </form>
+                </section>
+                
+                <!-- Pedidos Section -->
+                <section id="section-pedidos" class="account-section">
+                    <h1>Mis Pedidos</h1>
+                    <p class="section-desc">Historial de tus compras</p>
+                    
+                    <div id="orders-container">
+                        <!-- Se llena con JS -->
+                    </div>
+                </section>
+                
+                <!-- Direcciones Section -->
+                <section id="section-direcciones" class="account-section">
+                    <h1>Mis Direcciones</h1>
+                    <p class="section-desc">Gestiona tus direcciones de envío</p>
+                    
+                    <div class="addresses-grid" id="addresses-container">
+                        <!-- Se llena con JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer simple -->
+    <footer style="background: var(--gray-900); color: white; padding: 24px; text-align: center;">
+        <p style="margin: 0; opacity: 0.7;">© 2024 Productos Para Perros. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Verificar si está logueado
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!Auth.isLoggedIn()) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            loadAccountData();
+            initAccountNav();
+            lucide.createIcons();
+        });
+        
+        // Cargar datos de la cuenta
+        function loadAccountData() {
+            const user = Auth.getCurrentUser();
+            if (!user) return;
+            
+            // Avatar
+            const avatarEl = document.getElementById('account-avatar');
+            if (user.avatar) {
+                avatarEl.innerHTML = `<img src="${user.avatar}" alt="${user.nombre}">`;
+            } else {
+                avatarEl.textContent = user.nombre.charAt(0).toUpperCase();
+            }
+            
+            // Info
+            document.getElementById('account-name').textContent = user.nombre;
+            document.getElementById('account-email').textContent = user.email;
+            
+            // Form
+            document.getElementById('profile-nombre').value = user.nombre;
+            document.getElementById('profile-email').value = user.email;
+            document.getElementById('profile-telefono').value = user.telefono || '';
+            
+            // Pedidos
+            loadOrders(user);
+            
+            // Direcciones
+            loadAddresses(user);
+        }
+        
+        // Títulos de las secciones
+        const sectionTitles = {
+            'perfil': { title: 'Mi Perfil', subtitle: 'Actualiza tu información personal' },
+            'pedidos': { title: 'Mis Pedidos', subtitle: 'Historial de tus compras' },
+            'direcciones': { title: 'Mis Direcciones', subtitle: 'Gestiona tus direcciones de envío' }
+        };
+        
+        // Actualizar título del header de página
+        function updatePageHeader(section) {
+            const info = sectionTitles[section] || sectionTitles['perfil'];
+            document.getElementById('page-title').textContent = info.title;
+            document.getElementById('page-subtitle').textContent = info.subtitle;
+        }
+        
+        // Navegación entre secciones
+        function initAccountNav() {
+            const navLinks = document.querySelectorAll('.account-nav a[data-section]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const section = this.dataset.section;
+                    
+                    // Actualizar nav
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Actualizar título del header
+                    updatePageHeader(section);
+                    
+                    // Mostrar sección
+                    document.querySelectorAll('.account-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById('section-' + section).classList.add('active');
+                });
+            });
+            
+            // Check hash
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                const link = document.querySelector(`a[data-section="${hash}"]`);
+                if (link) link.click();
+            }
+        }
+        
+        // Guardar perfil
+        function saveProfile(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('profile-nombre').value.trim();
+            const telefono = document.getElementById('profile-telefono').value.trim();
+            
+            const result = Auth.updateProfile({ nombre, telefono });
+            
+            if (result.success) {
+                showNotification('Perfil actualizado', 'success');
+                document.getElementById('account-name').textContent = nombre;
+                
+                // Actualizar avatar si cambió el nombre
+                const user = Auth.getCurrentUser();
+                if (!user.avatar) {
+                    document.getElementById('account-avatar').textContent = nombre.charAt(0).toUpperCase();
+                }
+                
+                updateAuthUI();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+        
+        // Cargar pedidos
+        function loadOrders(user) {
+            const container = document.getElementById('orders-container');
+            const orders = user.pedidos || [];
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i data-lucide="package"></i>
+                        <h3>No tienes pedidos aún</h3>
+                        <p>Cuando realices una compra, aparecerá aquí</p>
+                        <a href="index.html" class="btn-explore">Explorar productos</a>
+                        <div class="categories-links">
+                            <a href="alimentos-para-perros.html">Alimentos</a>
+                            <a href="productos-higiene-perros.html">Higiene</a>
+                            <a href="productos-dentales-para-perros.html">Dentales</a>
+                            <a href="juguetes-para-perros.html">Juguetes</a>
+                            <a href="entrenamiento-para-perros.html">Entrenamiento</a>
+                            <a href="camas-para-perros.html">Camas</a>
+                            <a href="accesorios-para-perros.html">Accesorios</a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="orders-list">
+                        ${orders.map(order => `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-id">Pedido #${order.id}</span>
+                                    <span class="order-status ${order.status}">${getStatusText(order.status)}</span>
+                                </div>
+                                <div class="order-details">
+                                    <span><i data-lucide="calendar"></i> ${formatDate(order.fecha)}</span>
+                                    <span><i data-lucide="package"></i> ${order.items} productos</span>
+                                    <span><i data-lucide="dollar-sign"></i> ${order.total}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            lucide.createIcons();
+        }
+        
+        // Cargar direcciones
+        function loadAddresses(user) {
+            const container = document.getElementById('addresses-container');
+            const addresses = user.direcciones || [];
+            
+            let html = addresses.map(addr => `
+                <div class="address-card ${addr.principal ? 'principal' : ''}">
+                    ${addr.principal ? '<span class="badge-principal">Principal</span>' : ''}
+                    <h4>${addr.nombre || 'Mi dirección'}</h4>
+                    <p>${addr.direccion}</p>
+                    <p>${addr.ciudad}, ${addr.departamento}</p>
+                    <p>${addr.telefono || ''}</p>
+                    <div class="address-actions">
+                        <button class="btn-edit" onclick="editAddress(${addr.id})">Editar</button>
+                        <button class="btn-delete" onclick="deleteAddress(${addr.id})">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            html += `
+                <button class="btn-add-address" onclick="showAddAddressModal()">
+                    <i data-lucide="plus"></i>
+                    <span>Agregar dirección</span>
+                </button>
+            `;
+            
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+        
+        // Helpers
+        function getStatusText(status) {
+            const texts = {
+                'pending': 'Pendiente',
+                'processing': 'Procesando',
+                'shipped': 'Enviado',
+                'delivered': 'Entregado'
+            };
+            return texts[status] || status;
+        }
+        
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString('es-CO', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        
+        // Logout
+        function handleLogout() {
+            Auth.logout();
+            window.location.href = 'index.html';
+        }
+        
+        // Placeholder functions
+        function editAddress(id) {
+            showNotification('Función de editar dirección próximamente', 'info');
+        }
+        
+        function deleteAddress(id) {
+            showNotification('Función de eliminar dirección próximamente', 'info');
+        }
+        
+        function showAddAddressModal() {
+            showNotification('Función de agregar dirección próximamente', 'info');
+        }
+    </script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

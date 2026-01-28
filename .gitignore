@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+
+selenium_profile_uc/
+
+blog-generator/
+blog-generator/chrome-research-profile/
+blog-generator/node_modules/
+
+node_modules/
+
+/package-lock.json
+
+.DS_Store
+Thumbs.db

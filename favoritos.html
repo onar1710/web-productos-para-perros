@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Favoritos | Productos Para Perros</title>
+    <meta name="description" content="Tus productos favoritos guardados en Productos Para Perros">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .favorites-page {
+            min-height: 100vh;
+            background: var(--gray-50);
+            padding-top: 0;
+        }
+        
+        .favorites-header-bar {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 12px 0;
+        }
+        
+        .favorites-header-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        
+        .favorites-header-bar .logo img {
+            height: 36px;
+            width: auto;
+        }
+        
+        .favorites-header-bar h1 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .favorites-header-bar h1 svg {
+            color: var(--primary);
+        }
+        
+        .favorites-header-bar .nav-actions {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .favorites-header-bar .nav-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+        
+        .favorites-header-bar .nav-action:hover {
+            color: var(--primary);
+        }
+        
+        .favorites-header-bar .nav-action svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .favorites-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            color: var(--gray-300);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            margin: 0 0 8px 0;
+        }
+        
+        .empty-state p {
+            color: var(--gray-500);
+            margin: 0 0 24px 0;
+        }
+        
+        .empty-state .btn-explore {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .empty-state .btn-explore:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .categories-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .categories-links a {
+            padding: 8px 16px;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .categories-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Favorites Header */
+        .favorites-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        
+        .favorites-header p {
+            margin: 0;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .btn-clear-favorites {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-clear-favorites:hover {
+            border-color: #E53E3E;
+            color: #E53E3E;
+            background: #FFF5F5;
+        }
+        
+        .btn-clear-favorites svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* Favorites Grid */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .favorite-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .favorite-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .btn-remove-favorite {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 2;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-remove-favorite:hover {
+            background: #FFF5F5;
+            color: #E53E3E;
+        }
+        
+        .btn-remove-favorite svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .favorite-image {
+            display: block;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: var(--gray-100);
+        }
+        
+        .favorite-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .favorite-card:hover .favorite-image img {
+            transform: scale(1.05);
+        }
+        
+        .favorite-info {
+            padding: 16px;
+        }
+        
+        .favorite-name {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+            text-decoration: none;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .favorite-name:hover {
+            color: var(--primary);
+        }
+        
+        .favorite-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .btn-add-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: calc(100% - 32px);
+            margin: 0 16px 16px;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-add-cart:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-add-cart svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .favorites-header-bar h1 span {
+                display: none;
+            }
+            
+            .favorites-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .favorite-info {
+                padding: 12px;
+            }
+            
+            .btn-add-cart {
+                width: calc(100% - 24px);
+                margin: 0 12px 12px;
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="favorites-header-bar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.svg" alt="Productos Para Perros">
+            </a>
+            <h1>
+                <i data-lucide="heart"></i>
+                <span>Mis Favoritos</span>
+            </h1>
+            <nav class="nav-actions">
+                <a href="index.html" class="nav-action">
+                    <i data-lucide="home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="/cuenta" class="nav-action" aria-label="Mi cuenta">
+                    <i data-lucide="user"></i>
+                    <span>Cuenta</span>
+                </a>
+                <a href="#" class="nav-action cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Carrito</span>
+                    <span class="cart-count" style="display:none;">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="favorites-page">
+        <div class="favorites-container" id="favorites-container">
+            <!-- Se llena con JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer simple -->
+    <footer style="background: var(--gray-900); color: white; padding: 24px; text-align: center;">
+        <p style="margin: 0; opacity: 0.7;">© 2024 Productos Para Perros. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Confirmación de Pago - Productos Para Perros</title>
+</head>
+<body>
+    <!--
+    PÁGINA DE CONFIRMACIÓN (WEBHOOK)
+    
+    Esta página recibe las notificaciones de ePayco cuando un pago cambia de estado.
+    ePayco envía una petición POST a esta URL con los datos de la transacción.
+    
+    IMPORTANTE: Esta página es para el servidor de ePayco, no para usuarios.
+    
+    Para un sitio estático (sin backend), esta página solo registra la confirmación.
+    En producción, deberías tener un backend que:
+    1. Valide la firma de ePayco
+    2. Actualice el estado del pedido en tu base de datos
+    3. Envíe email de confirmación al cliente
+    4. Actualice el inventario
+    
+    Por ahora, esta página simplemente responde OK a ePayco.
+    -->
+    
+    <h1>Confirmación recibida</h1>
+    <p>Esta página procesa las confirmaciones de pago de ePayco.</p>
+    
+    <script>
+        // Log de la confirmación recibida (para debugging)
+        const urlParams = new URLSearchParams(window.location.search);
+        const confirmationData = {};
+        
+        for (const [key, value] of urlParams) {
+            confirmationData[key] = value;
+        }
+        
+        console.log('Confirmación ePayco recibida:', confirmationData);
+        
+        // En un sitio con backend, aquí enviarías estos datos a tu servidor
+        // para validar y procesar el pago
+        
+        // Por ahora, guardamos en localStorage para referencia
+        if (confirmationData.x_ref_payco) {
+            const confirmations = JSON.parse(localStorage.getItem('ppp_confirmations') || '[]');
+            confirmations.push({
+                ...confirmationData,
+                received_at: new Date().toISOString()
+            });
+            localStorage.setItem('ppp_confirmations', JSON.stringify(confirmations));
+        }
+    </script>
+</body>
+</html>

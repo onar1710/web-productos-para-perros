@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Mensaje Enviado! | Productos Para Perros</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .thanks-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .thanks-content {
+            max-width: 500px;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .thanks-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #48BB78, #38A169);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+        
+        .thanks-icon svg {
+            width: 50px;
+            height: 50px;
+            color: white;
+        }
+        
+        .thanks-content h1 {
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin: 0 0 16px 0;
+        }
+        
+        .thanks-content p {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+        
+        .thanks-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .thanks-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-home {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-home:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #20BD5A;
+            transform: translateY(-2px);
+        }
+        
+        .logo-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .logo-link img {
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="logo-link">
+        <img src="assets/images/logo.svg" alt="Productos Para Perros">
+    </a>
+    
+    <main class="thanks-page">
+        <div class="thanks-content">
+            <div class="thanks-icon">
+                <i data-lucide="check"></i>
+            </div>
+            <h1>¡Mensaje Enviado!</h1>
+            <p>Gracias por contactarnos. Hemos recibido tu mensaje y te responderemos lo más pronto posible.</p>
+            <div class="thanks-actions">
+                <a href="index.html" class="btn-home">
+                    <i data-lucide="home"></i> Volver al Inicio
+                </a>
+                <a href="https://wa.me/573107851074" class="btn-whatsapp" target="_blank">
+                    <i data-lucide="message-circle"></i> Escribir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <script>lucide.createIcons();</script>
+</body>
+</html>

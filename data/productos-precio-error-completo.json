@@ -1,0 +1,39 @@
+{
+  "fecha": "2025-12-13T21:17:08.195Z",
+  "totalErrores": 4,
+  "erroresJSON": [],
+  "erroresHTML": [
+    {
+      "tipo": "HTML",
+      "archivo": "juguete-doble-lazo-con-pelota-para-perro.html",
+      "titulo": "Juguete Doble Lazo Con Pelota Para Perro",
+      "precio": "$40.000",
+      "motivo": "Precio sospechoso ($0 proveedor × 2 + envío)",
+      "path": "C:\\Users\\123\\PRODUCTOS-PARA-PERROS\\juguetes-para-perros\\juguete-doble-lazo-con-pelota-para-perro.html"
+    },
+    {
+      "tipo": "HTML",
+      "archivo": "juguete-para-perro-para-gato.html",
+      "titulo": "Juguete Para Perro Para Gato",
+      "precio": "$40.000",
+      "motivo": "Precio sospechoso ($0 proveedor × 2 + envío)",
+      "path": "C:\\Users\\123\\PRODUCTOS-PARA-PERROS\\juguetes-para-perros\\juguete-para-perro-para-gato.html"
+    },
+    {
+      "tipo": "HTML",
+      "archivo": "juguete-para-perro-resistente-jd57.html",
+      "titulo": "Juguete Para Perro Resistente Jd57",
+      "precio": "$40.000",
+      "motivo": "Precio sospechoso ($0 proveedor × 2 + envío)",
+      "path": "C:\\Users\\123\\PRODUCTOS-PARA-PERROS\\juguetes-para-perros\\juguete-para-perro-resistente-jd57.html"
+    },
+    {
+      "tipo": "HTML",
+      "archivo": "juguete-pulpo-chirriante-para-perros.html",
+      "titulo": "Juguete Pulpo Chirriante Para Perros",
+      "precio": "$40.000",
+      "motivo": "Precio sospechoso ($0 proveedor × 2 + envío)",
+      "path": "C:\\Users\\123\\PRODUCTOS-PARA-PERROS\\juguetes-para-perros\\juguete-pulpo-chirriante-para-perros.html"
+    }
+  ]
+}

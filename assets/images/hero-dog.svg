@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF5F0"/>
+      <stop offset="100%" style="stop-color:#FFE4D6"/>
+    </linearGradient>
+    <linearGradient id="dogGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B6914"/>
+      <stop offset="100%" style="stop-color:#D4A84B"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="250" cy="200" r="180" fill="url(#bgGrad)" opacity="0.5"/>
+  
+  <!-- Dog body -->
+  <ellipse cx="250" cy="280" rx="100" ry="70" fill="url(#dogGrad)"/>
+  
+  <!-- Dog head -->
+  <circle cx="250" cy="160" r="80" fill="url(#dogGrad)"/>
+  
+  <!-- Ears -->
+  <ellipse cx="180" cy="100" rx="30" ry="50" fill="#8B6914" transform="rotate(-20 180 100)"/>
+  <ellipse cx="320" cy="100" rx="30" ry="50" fill="#8B6914" transform="rotate(20 320 100)"/>
+  
+  <!-- Inner ears -->
+  <ellipse cx="180" cy="105" rx="18" ry="35" fill="#D4A84B" transform="rotate(-20 180 105)"/>
+  <ellipse cx="320" cy="105" rx="18" ry="35" fill="#D4A84B" transform="rotate(20 320 105)"/>
+  
+  <!-- Snout -->
+  <ellipse cx="250" cy="190" rx="40" ry="30" fill="#F5E6D3"/>
+  
+  <!-- Nose -->
+  <ellipse cx="250" cy="180" rx="15" ry="12" fill="#2D2D2D"/>
+  
+  <!-- Eyes -->
+  <circle cx="215" cy="145" r="15" fill="#2D2D2D"/>
+  <circle cx="285" cy="145" r="15" fill="#2D2D2D"/>
+  
+  <!-- Eye shine -->
+  <circle cx="220" cy="140" r="5" fill="#FFFFFF"/>
+  <circle cx="290" cy="140" r="5" fill="#FFFFFF"/>
+  
+  <!-- Mouth -->
+  <path d="M235 200 Q250 215 265 200" stroke="#2D2D2D" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Tongue -->
+  <ellipse cx="250" cy="215" rx="12" ry="18" fill="#FF6B6B"/>
+  
+  <!-- Collar -->
+  <rect x="200" y="230" width="100" height="15" rx="5" fill="#FF6B35"/>
+  <circle cx="250" cy="245" r="8" fill="#FFD700"/>
+  
+  <!-- Tail -->
+  <path d="M350 280 Q400 250 380 200" stroke="url(#dogGrad)" stroke-width="25" fill="none" stroke-linecap="round"/>
+  
+  <!-- Front legs -->
+  <rect x="190" y="320" width="30" height="60" rx="15" fill="url(#dogGrad)"/>
+  <rect x="280" y="320" width="30" height="60" rx="15" fill="url(#dogGrad)"/>
+  
+  <!-- Paws -->
+  <ellipse cx="205" cy="380" rx="20" ry="12" fill="#F5E6D3"/>
+  <ellipse cx="295" cy="380" rx="20" ry="12" fill="#F5E6D3"/>
+  
+  <!-- Sparkles around dog -->
+  <text x="100" y="100" font-size="30">✨</text>
+  <text x="380" y="150" font-size="25">⭐</text>
+  <text x="420" y="300" font-size="20">💕</text>
+  <text x="70" y="280" font-size="22">🦴</text>
+</svg>

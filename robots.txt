@@ -1,0 +1,24 @@
+# Robots.txt para productosparaperros.co
+# Productos Para Perros - Tienda Online Colombia
+
+User-agent: *
+Allow: /
+
+# Bloquear carpetas de administración y recursos internos
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /carrito
+Disallow: /pagos/
+
+# Permitir recursos importantes
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Sitemap
+Sitemap: https://productosparaperros.co/sitemap.xml
+
+# Crawl-delay (opcional, para ser amigable con el servidor)
+Crawl-delay: 1

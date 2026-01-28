@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Resultado del Pago - Productos Para Perros</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        .response-page {
+            min-height: 100vh;
+            background: var(--gray-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-8);
+        }
+        
+        .response-card {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .response-header {
+            padding: var(--spacing-8);
+            text-align: center;
+        }
+        
+        .response-header.success {
+            background: linear-gradient(135deg, #48BB78 0%, #38A169 100%);
+        }
+        
+        .response-header.pending {
+            background: linear-gradient(135deg, #ECC94B 0%, #D69E2E 100%);
+        }
+        
+        .response-header.failed {
+            background: linear-gradient(135deg, #F56565 0%, #E53E3E 100%);
+        }
+        
+        .response-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-4);
+        }
+        
+        .response-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+        }
+        
+        .response-header h1 {
+            color: var(--white);
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--spacing-2);
+        }
+        
+        .response-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-size-base);
+        }
+        
+        .response-body {
+            padding: var(--spacing-6);
+        }
+        
+        .order-details {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-4);
+            margin-bottom: var(--spacing-4);
+        }
+        
+        .order-details h3 {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--spacing-3);
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-2) 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: var(--font-size-sm);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-row .label {
+            color: var(--gray-600);
+        }
+        
+        .detail-row .value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .detail-row .value.success {
+            color: var(--success);
+        }
+        
+        .detail-row .value.pending {
+            color: #D69E2E;
+        }
+        
+        .detail-row .value.failed {
+            color: var(--error);
+        }
+        
+        .order-items-summary {
+            margin-top: var(--spacing-4);
+        }
+        
+        .order-items-summary h4 {
+            font-size: var(--font-size-sm);
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-2);
+        }
+        
+        .order-item-mini {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            padding: var(--spacing-2) 0;
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+        }
+        
+        .order-item-mini img {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+        }
+        
+        .response-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-6);
+        }
+        
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-2);
+            padding: var(--spacing-4);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+        
+        .btn-action svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .btn-primary-action {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+        
+        .btn-primary-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary-action {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+        
+        .btn-secondary-action:hover {
+            background: var(--gray-200);
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
+        .help-text {
+            text-align: center;
+            margin-top: var(--spacing-6);
+            padding-top: var(--spacing-4);
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .help-text p {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+            margin-bottom: var(--spacing-2);
+        }
+        
+        .help-text a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Loading state */
+        .loading-state {
+            text-align: center;
+            padding: var(--spacing-12);
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--spacing-4);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="response-page">
+        <div class="response-card" id="responseCard">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Verificando el estado de tu pago...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // Inicializar iconos
+        document.addEventListener('DOMContentLoaded', () => {
+            processResponse();
+        });
+        
+        function processResponse() {
+            // Obtener parámetros de la URL (ePayco envía los datos por GET)
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // También puede venir por hash en algunos casos
+            const hashParams = new URLSearchParams(window.location.hash.substring(1));
+            
+            // Obtener referencia de ePayco
+            const refPayco = urlParams.get('ref_payco') || hashParams.get('ref_payco');
+            
+            if (refPayco) {
+                // Consultar estado del pago en ePayco
+                fetchPaymentStatus(refPayco);
+            } else {
+                // Intentar obtener datos de la respuesta directa
+                const responseData = {
+                    ref_payco: urlParams.get('ref_payco') || '',
+                    factura: urlParams.get('x_id_invoice') || urlParams.get('x_extra1') || '',
+                    descripcion: urlParams.get('x_description') || '',
+                    valor: urlParams.get('x_amount') || '',
+                    moneda: urlParams.get('x_currency_code') || 'COP',
+                    banco: urlParams.get('x_bank_name') || '',
+                    estado: urlParams.get('x_response') || urlParams.get('x_cod_response') || '',
+                    motivo: urlParams.get('x_response_reason_text') || '',
+                    fecha: urlParams.get('x_transaction_date') || new Date().toLocaleString('es-CO'),
+                    metodo: urlParams.get('x_franchise') || '',
+                    email: urlParams.get('x_customer_email') || ''
+                };
+                
+                // Si hay algún dato, mostrar respuesta
+                if (responseData.estado || responseData.factura) {
+                    renderResponse(responseData);
+                } else {
+                    // Mostrar estado basado en datos guardados localmente
+                    showLocalOrderStatus();
+                }
+            }
+        }
+        
+        async function fetchPaymentStatus(refPayco) {
+            try {
+                // Consultar API pública de ePayco para verificar estado
+                const response = await fetch(`https://secure.epayco.co/validation/v1/reference/${refPayco}`);
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    const paymentData = data.data;
+                    renderResponse({
+                        ref_payco: refPayco,
+                        factura: paymentData.x_id_invoice || paymentData.x_extra1 || '',
+                        descripcion: paymentData.x_description || '',
+                        valor: paymentData.x_amount || '',
+                        moneda: paymentData.x_currency_code || 'COP',
+                        banco: paymentData.x_bank_name || '',
+                        estado: paymentData.x_response || '',
+                        cod_estado: paymentData.x_cod_response || '',
+                        motivo: paymentData.x_response_reason_text || '',
+                        fecha: paymentData.x_transaction_date || '',
+                        metodo: paymentData.x_franchise || '',
+                        email: paymentData.x_customer_email || ''
+                    });
+                } else {
+                    showLocalOrderStatus();
+                }
+            } catch (error) {
+                console.error('Error consultando estado:', error);
+                showLocalOrderStatus();
+            }
+        }
+        
+        function renderResponse(data) {
+            const card = document.getElementById('responseCard');
+            
+            // Determinar estado
+            let status = 'pending';
+            let statusText = 'Pendiente';
+            let statusIcon = 'clock';
+            let statusMessage = 'Tu pago está siendo procesado';
+            
+            const estado = (data.estado || '').toLowerCase();
+            const codEstado = data.cod_estado || '';
+            
+            if (estado === 'aceptada' || estado === 'aprobada' || codEstado === '1') {
+                status = 'success';
+                statusText = 'Aprobado';
+                statusIcon = 'check-circle';
+                statusMessage = '¡Tu pago fue exitoso!';
+                // Limpiar carrito en caso de éxito
+                clearCartOnSuccess();
+            } else if (estado === 'rechazada' || estado === 'fallida' || codEstado === '2' || codEstado === '3') {
+                status = 'failed';
+                statusText = 'Rechazado';
+                statusIcon = 'x-circle';
+                statusMessage = 'Tu pago no pudo ser procesado';
+            } else if (estado === 'pendiente' || codEstado === '4') {
+                status = 'pending';
+                statusText = 'Pendiente';
+                statusIcon = 'clock';
+                statusMessage = 'Tu pago está pendiente de confirmación';
+            }
+            
+            // Obtener datos del pedido guardados
+            const orderData = JSON.parse(localStorage.getItem('ppp_current_order') || '{}');
+            
+            // Formatear valor
+            const valorFormateado = data.valor 
+                ? '$' + parseInt(data.valor).toLocaleString('es-CO') 
+                : (orderData.total ? '$' + orderData.total.toLocaleString('es-CO') : 'N/A');
+            
+            // Renderizar items del pedido
+            let itemsHtml = '';
+            if (orderData.items && orderData.items.length > 0) {
+                itemsHtml = `
+                    <div class="order-items-summary">
+                        <h4>Productos:</h4>
+                        ${orderData.items.map(item => `
+                            <div class="order-item-mini">
+                                <img src="${item.image}" alt="${item.name}">
+                                <span>${item.name} x${item.quantity}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = `
+                <div class="response-header ${status}">
+                    <div class="response-icon">
+                        <i data-lucide="${statusIcon}"></i>
+                    </div>
+                    <h1>${statusMessage}</h1>
+                    <p>${data.motivo || getStatusDescription(status)}</p>
+                </div>
+                <div class="response-body">
+                    <div class="order-details">
+                        <h3>Detalles de la transacción</h3>
+                        <div class="detail-row">
+                            <span class="label">Estado</span>
+                            <span class="value ${status}">${statusText}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Referencia ePayco</span>
+                            <span class="value">${data.ref_payco || 'N/A'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Número de pedido</span>
+                            <span class="value">${data.factura || orderData.invoice || 'N/A'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="label">Total pagado</span>
+                            <span class="value">${valorFormateado}</span>
+                        </div>
+                        ${data.metodo ? `
+                        <div class="detail-row">
+                            <span class="label">Método de pago</span>
+                            <span class="value">${data.metodo}</span>
+                        </div>
+                        ` : ''}
+                        ${data.banco ? `
+                        <div class="detail-row">
+                            <span class="label">Banco</span>
+                            <span class="value">${data.banco}</span>
+                        </div>
+                        ` : ''}
+                        <div class="detail-row">
+                            <span class="label">Fecha</span>
+                            <span class="value">${data.fecha || new Date().toLocaleString('es-CO')}</span>
+                        </div>
+                    </div>
+                    
+                    ${itemsHtml}
+                    
+                    <div class="response-actions">
+                        ${status === 'success' ? `
+                            <a href="../index.html" class="btn-action btn-primary-action">
+                                <i data-lucide="shopping-bag"></i>
+                                Seguir comprando
+                            </a>
+                        ` : status === 'failed' ? `
+                            <a href="checkout.html" class="btn-action btn-primary-action">
+                                <i data-lucide="refresh-cw"></i>
+                                Intentar de nuevo
+                            </a>
+                        ` : `
+                            <a href="../index.html" class="btn-action btn-primary-action">
+                                <i data-lucide="home"></i>
+                                Volver al inicio
+                            </a>
+                        `}
+                        
+                        <a href="${getWhatsAppUrl(data, orderData, status)}" target="_blank" class="btn-action btn-whatsapp">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            ${status === 'success' ? 'Confirmar pedido por WhatsApp' : 'Contactar soporte'}
+                        </a>
+                        
+                        <a href="../mi-cuenta.html" class="btn-action btn-secondary-action">
+                            <i data-lucide="user"></i>
+                            Ver mis pedidos
+                        </a>
+                    </div>
+                    
+                    <div class="help-text">
+                        <p>¿Tienes alguna pregunta sobre tu pedido?</p>
+                        <p>
+                            <a href="tel:+573107851074">+57 310 785 1074</a> | 
+                            <a href="mailto:info@productosparaperros.co">info@productosparaperros.co</a>
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            lucide.createIcons();
+            
+            // Guardar transacción en historial del usuario
+            if (status === 'success') {
+                saveOrderToHistory(data, orderData);
+            }
+        }
+        
+        function showLocalOrderStatus() {
+            const orderData = JSON.parse(localStorage.getItem('ppp_current_order') || '{}');
+            
+            if (orderData.invoice) {
+                renderResponse({
+                    ref_payco: '',
+                    factura: orderData.invoice,
+                    descripcion: '',
+                    valor: orderData.total,
+                    moneda: 'COP',
+                    banco: '',
+                    estado: 'pendiente',
+                    motivo: 'Esperando confirmación del pago',
+                    fecha: new Date(orderData.date).toLocaleString('es-CO'),
+                    metodo: '',
+                    email: orderData.customer?.email || ''
+                });
+            } else {
+                // No hay datos de pedido
+                const card = document.getElementById('responseCard');
+                card.innerHTML = `
+                    <div class="response-header pending">
+                        <div class="response-icon">
+                            <i data-lucide="alert-circle"></i>
+                        </div>
+                        <h1>No se encontró información</h1>
+                        <p>No pudimos encontrar datos de tu pedido</p>
+                    </div>
+                    <div class="response-body">
+                        <div class="response-actions">
+                            <a href="../index.html" class="btn-action btn-primary-action">
+                                <i data-lucide="home"></i>
+                                Volver al inicio
+                            </a>
+                            <a href="https://wa.me/${EPAYCO_CONFIG.whatsapp}?text=Hola, necesito ayuda con mi pedido" target="_blank" class="btn-action btn-whatsapp">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Contactar soporte
+                            </a>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+        }
+        
+        function getStatusDescription(status) {
+            const descriptions = {
+                success: 'Recibirás un correo con los detalles de tu compra',
+                pending: 'Te notificaremos cuando se confirme tu pago',
+                failed: 'Puedes intentar de nuevo o contactar soporte'
+            };
+            return descriptions[status] || '';
+        }
+        
+        function getWhatsAppUrl(data, orderData, status) {
+            let message = '';
+            
+            if (status === 'success') {
+                message = `¡Hola! 🐕 Acabo de realizar un pago exitoso.\n\n`;
+                message += `📦 Pedido: ${data.factura || orderData.invoice || 'N/A'}\n`;
+                message += `💰 Total: $${(data.valor || orderData.total || 0).toLocaleString('es-CO')}\n`;
+                message += `📍 Ref. ePayco: ${data.ref_payco || 'N/A'}\n\n`;
+                message += `¿Me pueden confirmar el envío?`;
+            } else {
+                message = `Hola, necesito ayuda con mi pedido.\n\n`;
+                message += `📦 Pedido: ${data.factura || orderData.invoice || 'N/A'}\n`;
+                message += `Estado: ${status === 'pending' ? 'Pendiente' : 'Rechazado'}\n`;
+            }
+            
+            return `https://wa.me/${EPAYCO_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+        }
+        
+        function clearCartOnSuccess() {
+            localStorage.removeItem('ppp_cart');
+            // Actualizar contador del carrito si existe
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = '0';
+                cartCount.style.display = 'none';
+            }
+        }
+        
+        function saveOrderToHistory(data, orderData) {
+            // Guardar en historial de pedidos del usuario
+            const orders = JSON.parse(localStorage.getItem('ppp_orders') || '[]');
+            
+            orders.unshift({
+                id: data.factura || orderData.invoice,
+                ref_payco: data.ref_payco,
+                items: orderData.items || [],
+                customer: orderData.customer || {},
+                total: data.valor || orderData.total,
+                status: 'paid',
+                date: new Date().toISOString(),
+                paymentMethod: data.metodo || ''
+            });
+            
+            // Mantener solo los últimos 50 pedidos
+            if (orders.length > 50) {
+                orders.pop();
+            }
+            
+            localStorage.setItem('ppp_orders', JSON.stringify(orders));
+        }
+    </script>
+</body>
+</html>
